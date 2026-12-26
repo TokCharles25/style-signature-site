@@ -106,16 +106,24 @@
 
   // ---- What the page says ----
 
-  /** Tok's line (26 Dec 2026): what StyleClick does, in plain words. */
-  const SWIPE = 'Swipe on clothes you like and find more of the clothes you love.';
+  /**
+   * What a friend reads on a gift link (Tok, 26 Dec 2026, agreeing the gift story: "Yes, use it"). They swipe, and
+   * StyleClick learns their style; they don't pick their own present, and never see which gift is chosen.
+   */
+  function giftLine(name) {
+    const gut = 'Swipe for about two minutes. Go with your gut: quick swipes work best, and one wrong swipe won’t matter.';
+    return name
+      ? `${gut} StyleClick learns your style and gives ${name} gift ideas. You won’t see what ${name} picks.`
+      : `${gut} StyleClick learns your style and gives the person who sent this gift ideas. You won’t see what they pick.`;
+  }
 
   /** The heading, the line under it and the button's words, for the link at `path` with `hash` after '#'. */
   function words(path, hash) {
     const name = nameIn(path, hash);
     switch (kindOf(path)) {
       case 'invite': return {
-        heading: `${name || 'Someone'} wants to know what to get you`,
-        line: `${SWIPE} Your picks go back to ${name || 'the person who sent this'}.`,
+        heading: `${name || 'Someone'} wants to get you something you’ll love`,
+        line: giftLine(name),
         button: 'Start swiping',
       };
       case 'list': return {
@@ -179,7 +187,9 @@
    */
   function demoSays(path, hash) {
     const how = 'Swipe each piece of clothing to the right if you’d wear it, or to the left if not. The ones you like go into your picks, and';
-    if (kindOf(path) === 'invite') return `${how} your picks go back to ${nameIn(path, hash) || 'the person who sent this'}.`;
+    if (kindOf(path) === 'invite') {
+      return `Swipe each piece of clothing to the right if you’d wear it, or to the left if not. StyleClick learns your style from your swipes and gives ${nameIn(path, hash) || 'the person who sent this'} gift ideas.`;
+    }
     return `${how} StyleClick finds you more like them.`;
   }
 
