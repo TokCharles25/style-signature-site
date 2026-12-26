@@ -3,103 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Style Signature learns your taste in fashion, jewellery, beauty and home as you swipe, then finds things you will love from UK shops.">
+<meta name="description" content="Like a dating app, but for clothes. Swipe on clothes you like and find more of the clothes you love. Send friends and family a list of what you'd love, so gifts land.">
+<meta name="color-scheme" content="light dark">
 <!-- Awin publisher verification: Awin -->
-<title>Style Signature</title>
-<style>
-  :root { --bg:#f6f1ea; --ink:#1d1a17; --soft:#6b625a; --accent:#a84a24; --card:#fffaf4; --line:#e4d9cc; --ph1:#e7d8c6; --ph2:#c9b19a; --screen:#fffaf4; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#16130f; --ink:#f3ece3; --soft:#b3a89c; --accent:#e08a5f; --card:#201b16; --line:#352d25; --ph1:#3a3026; --ph2:#5a4a3a; --screen:#201b16; } }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
-  a { color:var(--accent); }
-  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
-  nav { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 0; font:600 14px/1.2 -apple-system, "Segoe UI", sans-serif; }
-  nav .brand { font:400 20px/1.2 Georgia, serif; color:var(--ink); text-decoration:none; }
-  nav .links { display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end; }
-  nav .links a { text-decoration:none; color:var(--soft); }
-  .eyebrow { font:600 12px/1.2 -apple-system, "Segoe UI", sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
-  h1 { font-size:clamp(40px, 9vw, 68px); line-height:1.04; margin:14px 0 18px; font-weight:400; letter-spacing:-.02em; }
-  h2 { font-size:clamp(28px, 6vw, 38px); line-height:1.15; margin:10px 0 14px; font-weight:400; letter-spacing:-.01em; }
-  h3 { font:600 16px/1.3 -apple-system, "Segoe UI", sans-serif; margin:0 0 6px; }
-  p { margin:0 0 14px; }
-  .lead { font-size:21px; color:var(--soft); max-width:36em; }
-  section { padding:44px 0; border-top:1px solid var(--line); }
-  .hero { padding:44px 0 56px; border-top:0; }
-  .pill { display:inline-block; font:600 14px/1.2 -apple-system, "Segoe UI", sans-serif; padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); }
-  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); margin-top:22px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-  .card p { margin:0; color:var(--soft); font-size:16px; }
-  .num { font:400 26px/1 Georgia, serif; color:var(--accent); margin-bottom:10px; }
-  .phones { display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); justify-items:center; margin-top:26px; }
-  figure { margin:0; width:210px; max-width:100%; }
-  figcaption { font:13px/1.45 -apple-system, "Segoe UI", sans-serif; color:var(--soft); margin-top:12px; text-align:center; }
-  .phone { height:400px; border:7px solid var(--ink); border-radius:30px; background:var(--screen); padding:18px 14px; display:flex; flex-direction:column; gap:10px; overflow:hidden; font-family:-apple-system, "Segoe UI", sans-serif; }
-  .ph { background:linear-gradient(150deg, var(--ph1), var(--ph2)); border-radius:12px; }
-  .big { flex:1; display:flex; align-items:flex-end; padding:12px; font-size:12px; color:var(--ink); }
-  .row { display:flex; gap:10px; align-items:center; font-size:12px; }
-  .row .ph { width:46px; height:46px; flex:none; }
-  .row small { display:block; color:var(--soft); font-size:11px; }
-  .btns { display:flex; justify-content:center; gap:14px; }
-  .btn { width:40px; height:40px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:18px; }
-  .sig { font:400 26px/1.15 Georgia, serif; }
-  .tag { font-size:11px; color:var(--soft); }
-  .bar { height:7px; border-radius:7px; background:var(--line); overflow:hidden; }
-  .bar i { display:block; height:100%; background:var(--accent); }
-  ul.plain { padding:0; margin:18px 0 0; list-style:none; display:grid; gap:10px; }
-  ul.plain li { padding-left:22px; position:relative; }
-  ul.plain li::before { content:"–"; position:absolute; left:0; color:var(--accent); }
-  footer { border-top:1px solid var(--line); padding:26px 0 44px; font:13px/1.55 -apple-system, "Segoe UI", sans-serif; color:var(--soft); }
-</style>
+<title>StyleClick</title>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
+<!-- Clothing shapes for the drawings of the app, drawn once here. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="dress" viewBox="0 0 48 48"><path fill="currentColor" d="M19 4h2.5l1.5 7h2l1.5-7H29l1 9-3.5 5.5L35 44H13l8.5-25.5L18 13z"/></symbol>
+  <symbol id="coat" viewBox="0 0 48 48"><path fill="currentColor" d="M17 5l7 5 7-5 9 5 4 30h-8l-2-16v20H14V24l-2 16H4l4-30z"/></symbol>
+  <symbol id="trainer" viewBox="0 0 48 48"><path fill="currentColor" d="M4 37v-6c0-6 2-11 4-13 4 2 9 1 12-3l3-3c4 5 11 9 18 10 3 1 4 4 4 7v8z"/></symbol>
+  <symbol id="hoops" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="14" cy="27" r="9"/><circle cx="34" cy="27" r="9"/></g></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html">styleclick</a>
+    <nav aria-label="Pages"><ul><li><a href="index.html#how">How it works</a></li><li><a href="index.html#shops">For shops</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
 <div class="wrap">
-<nav><a class="brand" href="index.html">Style Signature</a><span class="links"><a href="index.html#how">How it works</a><a href="index.html#shops">For shops</a><a href="privacy.html">Privacy</a></span></nav>
-<div class="hero">
-  <div class="eyebrow">Coming soon to the UK</div>
-  <h1>Shopping that knows your taste</h1>
-  <p class="lead">Swipe through things you like. Style Signature learns what suits you, then finds pieces you'll love from the shops you already buy from.</p>
-  <span class="pill">In private testing before launch</span>
-</div>
-
-<section id="how">
-  <div class="eyebrow">How it works</div>
-  <h2>A few swipes in, it starts to feel like yours</h2>
-  <div class="grid">
-    <div class="card"><div class="num">1</div><h3>Swipe</h3><p>Right for yes, left for no. Choose what you care about, from clothes and jewellery to beauty and home.</p></div>
-    <div class="card"><div class="num">2</div><h3>Get your Style Signature</h3><p>The app sums up your taste and keeps learning as you go.</p></div>
-    <div class="card"><div class="num">3</div><h3>Find things you'll love</h3><p>Personal picks, outfit and room ideas, and price drops, with a link straight to the shop.</p></div>
-    <div class="card"><div class="num">4</div><h3>Share your list</h3><p>Send friends and family a list of what you'd really like, so gifts land.</p></div>
+  <div class="hero">
+    <p class="tagline">Like a dating app, but for clothes.</p>
+    <h1>Swipe on clothes you like. Find more of the clothes you love.</h1>
+    <p class="lead">Send friends and family a list of what you’d love, so gifts land.</p>
   </div>
-  <div class="phones" aria-label="Illustrations of the app">
-    <figure><div class="phone"><div class="tag">Your picks</div><div class="ph big">Example product photo</div><div class="row"><span><b>Brand name</b><small>From shop name · £00</small></span></div><div class="btns"><span class="btn">✕</span><span class="btn">♥</span></div></div><figcaption>Swipe through products chosen for you</figcaption></figure>
-    <figure><div class="phone"><div class="tag">Your Style Signature</div><div class="sig">Your style, in a few words</div><div class="ph" style="height:96px"></div><div class="tag">Wardrobe</div><div class="bar"><i style="width:82%"></i></div><div class="tag">Jewellery</div><div class="bar"><i style="width:64%"></i></div><div class="tag">Beauty</div><div class="bar"><i style="width:48%"></i></div><div class="tag">Home</div><div class="bar"><i style="width:71%"></i></div></div><figcaption>See your taste, area by area</figcaption></figure>
-    <figure><div class="phone"><div class="tag">Gift list</div><div class="sig" style="font-size:22px">What I'd love</div><div class="row"><div class="ph"></div><span><b>Brand name</b><small>Shop name · £00</small></span></div><div class="row"><div class="ph"></div><span><b>Brand name</b><small>Shop name · £00</small></span></div><div class="row"><div class="ph"></div><span><b>Brand name</b><small>Shop name · £00</small></span></div><div class="row"><div class="ph"></div><span><b>Brand name</b><small>Shop name · £00</small></span></div></div><figcaption>Share a list that gets gifts right</figcaption></figure>
-  </div>
-  <p class="tag" style="text-align:center;margin-top:18px">Illustrations with placeholder products.</p>
-</section>
 
-<section id="shops">
-  <div class="eyebrow">For shops and brands</div>
-  <h2>How your products would appear</h2>
-  <p class="lead">We put products in front of people whose taste they suit, and send them to your site to buy.</p>
-  <ul class="plain">
-    <li>Each product shows its brand, your shop name, the current price and a direct link to your site.</li>
-    <li>Products appear in personal picks, outfit and room ideas, and gift lists.</li>
-    <li>People buy on your site. We don't handle orders.</li>
-    <li>No voucher codes or cashback.</li>
-    <li>We don't bid on your brand name in search ads.</li>
-    <li>Style Signature is in private testing, so its audience is small for now.</li>
-  </ul>
-</section>
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="steps">
+      <div class="card"><span class="num">1</span><h3>Swipe</h3><p>Right if you'd wear it, left if not. Pick clothes, shoes and bags, or jewellery.</p></div>
+      <div class="card"><span class="num">2</span><h3>We learn your style</h3><p>Every swipe teaches us what you love.</p></div>
+      <div class="card"><span class="num">3</span><h3>Find more of the clothes you love</h3><p>Picked for you from UK shops.</p></div>
+      <div class="card"><span class="num">4</span><h3>Share your list</h3><p>Send friends and family a list of what you'd really like, so gifts land.</p></div>
+    </div>
+    <div class="phones" role="group" aria-label="Drawings of the app">
+      <figure>
+        <div class="phone" aria-hidden="true">
+          <div class="bar"><span class="mk">styleclick</span><span class="chip">Clothes</span></div>
+          <div class="count"><span>7 swipes to your first finds</span><span class="meter"><i></i></span></div>
+          <div class="deck"><div class="photo"><svg class="pic" viewBox="0 0 48 48"><use href="#dress"/></svg></div><div class="foot">Wrap dress</div></div>
+          <div class="actions"><span>Undo</span><span>Pass</span><span class="like">Like</span><span>Love</span></div>
+        </div>
+        <figcaption>Your first finds come after 7 swipes</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" aria-hidden="true">
+          <div class="bar"><span class="mk">styleclick</span><span class="chip">My Style</span></div>
+          <div class="sheet">
+            <span class="label">Your Signature</span>
+            <span class="quiet">After 20 swipes, you are</span>
+            <span class="name">Modern Minimalist</span>
+            <span class="quiet">Your palette</span>
+            <span class="swatches"><span><i class="sw-black"></i>Black</span><span><i class="sw-camel"></i>Camel</span><span><i class="sw-cream"></i>Cream</span></span>
+            <span class="fact"><b>Metal</b><span>Gold</span></span>
+            <span class="fact"><b>Materials</b><span>Linen, wool</span></span>
+          </div>
+        </div>
+        <figcaption>After 20 swipes: your colours, metal and materials</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" aria-hidden="true">
+          <div class="bar"><span class="mk">styleclick</span><span class="chip">Saved</span></div>
+          <div class="sheet">
+            <span class="label">Your list</span>
+            <span class="name">You’ll love these</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></span>Wrap dress</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></span>Wool coat</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></span>White trainers</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></span>Gold hoops</span>
+          </div>
+        </div>
+        <figcaption>Your list, ready to send</figcaption>
+      </figure>
+    </div>
+  </section>
 
-<section>
-  <div class="eyebrow">About</div>
-  <h2>Who's behind it</h2>
-  <p>Style Signature is an independent UK app run by Tok Charles. It's being built and tested privately ahead of a UK launch.</p>
-</section>
-<footer>Style Signature is run by Tok Charles in the UK. Style Signature may earn a small commission when you buy through links to partner shops, at no extra cost to you. Brand names belong to their owners.</footer>
+  <section id="shops" aria-labelledby="shops-title">
+    <h2 id="shops-title">For shops and brands</h2>
+    <div class="card">
+      <ul class="ticks">
+        <li>Each product shows its brand, your shop name, the current price and a direct link to your site.</li>
+        <li>People buy on your site. We don't handle orders.</li>
+        <li>No voucher codes or cashback, and we don't bid on your brand name in search ads.</li>
+      </ul>
+    </div>
+  </section>
 </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>StyleClick is run by Tok Charles in the UK. StyleClick may earn a small commission when you buy through links to partner shops, at no extra cost to you.</p>
+    <p><a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
 </body>
 </html>

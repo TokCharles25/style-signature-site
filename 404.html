@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>A link to open in StyleClick</title>
+<meta name="description" content="Swipe on clothes you like and find more of the clothes you love.">
+<link rel="stylesheet" href="/site.css">
+<script src="/link.js" defer></script>
+</head>
+<body>
+<!-- The friend-link page: what a link shared from the StyleClick app shows on a phone without the app, or on a
+     computer. GitHub Pages shows this file at every address that has no file of its own, so its style sheet and
+     script are named from the top of the site (/site.css, /link.js).
+     - link.js fills in the heading, the line under it and the button's words by kind of link (an invite, a list, a
+       guess, a game, a chip-in, a rating), with the name the link carries, read only from after '#', which a
+       browser never sends to a server. It sends nothing anywhere. Any other address says there's nothing there.
+     - The button is the app's own address, styleclick://, with the same path and details. "Copy link" copies the
+       https link, for "I have a link" in the app.
+     - "Get StyleClick" shows only once the store links are set in link.js (STORE_LINKS), on a link from the app:
+       one button to this phone's store, or both stores' buttons on a computer. Before it opens the store it copies
+       the link to her phone's clipboard, so the app can carry on where she left off. The store's address is only the
+       one set; nothing of the link goes with it, and no referrer.
+     - The drawn demo under the card shows what the app does: cards swiped right (Like) and left (Pass), and the liked
+       ones in "Your picks". The clothing shapes are the home page's: no brands, prices or photos. It moves once, for a
+       few seconds, only for people who haven't asked their phone for less motion; for them it's a still picture.
+       One plain sentence under it says what it shows (link.js words it for the link); screen readers hear only that.
+     - The security policy above lets the page load only its own style sheet and script: nothing from elsewhere. -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap narrow">
+    <a class="wordmark" href="/">styleclick</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap narrow">
+    <div class="hello">
+      <svg class="mark" viewBox="0 0 132 96" aria-hidden="true" focusable="false">
+        <rect class="back" x="10" y="20" width="46" height="62" rx="12" transform="rotate(-12 33 51)"/>
+        <rect class="back" x="76" y="20" width="46" height="62" rx="12" transform="rotate(12 99 51)"/>
+        <rect class="tile" x="38" y="16" width="56" height="56" rx="15"/>
+        <text x="66" y="58" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800">s</text>
+      </svg>
+      <h1 id="heading">A link to open in StyleClick</h1>
+      <p class="lead" id="line">Swipe on clothes you like and find more of the clothes you love.</p>
+      <a class="button big" id="open" href="">Open in StyleClick</a>
+      <div class="getapp" id="getapp" hidden>
+        <a class="button second" id="get" href="" rel="noreferrer" hidden>Get StyleClick</a>
+        <p class="stores" id="stores" hidden><a class="store" id="apple" href="" rel="noreferrer" hidden>App Store</a><a class="store" id="google" href="" rel="noreferrer" hidden>Google Play</a></p>
+        <p class="carry">Carry on where you left off: tapping this copies the link, so StyleClick can open it the first time you start the app.</p>
+        <p class="said small" id="carried" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="stage" aria-hidden="true">
+        <svg class="defs" focusable="false">
+          <symbol id="dress" viewBox="0 0 48 48"><path fill="currentColor" d="M19 4h2.5l1.5 7h2l1.5-7H29l1 9-3.5 5.5L35 44H13l8.5-25.5L18 13z"/></symbol>
+          <symbol id="coat" viewBox="0 0 48 48"><path fill="currentColor" d="M17 5l7 5 7-5 9 5 4 30h-8l-2-16v20H14V24l-2 16H4l4-30z"/></symbol>
+          <symbol id="trainer" viewBox="0 0 48 48"><path fill="currentColor" d="M4 37v-6c0-6 2-11 4-13 4 2 9 1 12-3l3-3c4 5 11 9 18 10 3 1 4 4 4 7v8z"/></symbol>
+          <symbol id="hoops" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="14" cy="27" r="9"/><circle cx="34" cy="27" r="9"/></g></symbol>
+        </svg>
+        <div class="swipe">
+          <div class="deck">
+            <div class="dcard c4"><i class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></i><span>Gold hoops</span></div>
+            <div class="dcard c3"><i class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></i><span>White trainers</span><b class="stamp like">Like</b></div>
+            <div class="dcard c2"><i class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></i><span>Wool coat</span><b class="stamp pass">Pass</b></div>
+            <div class="dcard c1"><i class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></i><span>Wrap dress</span><b class="stamp like">Like</b></div>
+          </div>
+        </div>
+        <div class="picks">
+          <p class="picks-title">Your picks</p>
+          <div class="pick p1"><i class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></i><span>Wrap dress</span></div>
+          <div class="pick p2"><i class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></i><span>White trainers</span></div>
+        </div>
+      </div>
+      <p class="says" id="demosaid">Swipe each piece of clothing to the right if you’d wear it, or to the left if not. The ones you like go into your picks, and StyleClick finds you more like them.</p>
+    </div>
+    <div class="help" id="help">
+      <p class="copyline"><button type="button" class="copy" id="copy" hidden>Copy link</button><span class="said muted small" id="copied" aria-live="polite"></span></p>
+      <p class="muted small">Didn’t open? Copy the link, then paste it into “I have a link” in the app.</p>
+      <p class="muted small">On a computer? Open the link on your phone.</p>
+    </div>
+    <p class="muted small newto">New to StyleClick? <a href="/">See how it works</a>.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap narrow">
+    <p>StyleClick is run by Tok Charles in the UK.</p>
+    <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>
