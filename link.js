@@ -105,16 +105,26 @@
   const SWIPE = 'Swipe on clothes you like and find more of the clothes you love.';
 
   /**
-   * The occasions the app offers (Christmas, Birthday, Anniversary and Just because: src/screens/BuyFor.tsx), as the
-   * page words them. Any other occasion in a link isn't shown, so a made-up link can't add words of its own.
+   * The occasions the app offers (Christmas, Birthday, Anniversary and Just because: src/screens/BuyFor.tsx; then
+   * Valentine's Day, Mother's Day and Father's Day, from the calendar: Gifts, 26 Dec 2026), as the page words them.
+   * Each is found by its name in small letters, with no apostrophes and single spaces, so "Mother’s Day" and
+   * "Mother's Day" read the same. Any other occasion in a link isn't shown, so a made-up link can't add words of its
+   * own. "Just because" has no words: the page says no occasion.
    */
+  const VALENTINES = { forIt: ' for Valentine’s Day', list: 'Valentine’s Day list' };
+  const MOTHERS = { forIt: ' for Mother’s Day', list: 'Mother’s Day list' };
   const OCCASIONS = {
     christmas: { forIt: ' for Christmas', list: 'Christmas list' },
     birthday: { forIt: ' for your birthday', list: 'birthday list' },
     anniversary: { forIt: ' for your anniversary', list: 'anniversary list' },
+    'valentines day': VALENTINES,
+    valentines: VALENTINES,
+    'mothers day': MOTHERS,
+    'mothering sunday': MOTHERS, // the UK's own name for Mother's Day
+    'fathers day': { forIt: ' for Father’s Day', list: 'Father’s Day list' },
   };
   function occasionIn(hash, key) {
-    const said = partAfterHash((hash || '').slice(0, 4000), key).trim().toLowerCase();
+    const said = partAfterHash((hash || '').slice(0, 4000), key).toLowerCase().replace(/['’‘`]/g, '').replace(/\s+/g, ' ').trim();
     return Object.hasOwn(OCCASIONS, said) ? OCCASIONS[said] : null;
   }
 
