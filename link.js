@@ -173,11 +173,14 @@
    */
   const buttonTo = (loc) => (kindOf(loc.pathname) ? loc.href.replace(SITE, 'styleclick://') : '/');
 
-  /** The one plain sentence screen readers hear for the drawn demo, which is hidden from them. */
+  /**
+   * The plain sentence under the drawn demo, which says what it shows (Tok, 26 Dec 2026: a full sentence beats a
+   * short label). The drawing is hidden from screen readers, so they hear only this.
+   */
   function demoSays(path, hash) {
-    const swipe = 'Swipe right on clothes you’d wear, left if not;';
-    if (kindOf(path) === 'invite') return `${swipe} your picks go back to ${nameIn(path, hash) || 'the person who sent this'}.`;
-    return `${swipe} the ones you like go on your list.`;
+    const how = 'Swipe each piece of clothing to the right if you’d wear it, or to the left if not. The ones you like go into your picks, and';
+    if (kindOf(path) === 'invite') return `${how} your picks go back to ${nameIn(path, hash) || 'the person who sent this'}.`;
+    return `${how} StyleClick finds you more like them.`;
   }
 
   /** Fills in the page from the link. Run again when only the part after '#' changes. */
@@ -228,8 +231,12 @@
       if (copying || !device.clipboard) { go(href); return; }
       copying = true;
       device.clipboard.writeText(loc.href).then(
-        () => { copying = false; say('We’ve copied your link so the app can pick up where you left off.'); go(href); },
-        () => { copying = false; say('Couldn’t copy your link: copy the address at the top, then paste it into “I have a link” in the app.'); go(href); },
+        () => { copying = false; say('We’ve copied the link. When you first open StyleClick, it can carry on where you left off.'); go(href); },
+        () => {
+          copying = false;
+          say('We couldn’t copy the link. Copy the web address at the top of this page, then paste it into “I have a link” in the app.');
+          go(href);
+        },
       );
     };
     const offer = (id) => {

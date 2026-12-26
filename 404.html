@@ -28,7 +28,7 @@
      - The drawn demo under the card shows what the app does: cards swiped right (Like) and left (Pass), and the liked
        ones in "Your picks". The clothing shapes are the home page's: no brands, prices or photos. It moves once, for a
        few seconds, only for people who haven't asked their phone for less motion; for them it's a still picture.
-       Screen readers hear one plain sentence instead (link.js words it).
+       One plain sentence under it says what it shows (link.js words it for the link); screen readers hear only that.
      - The security policy above lets the page load only its own style sheet and script: nothing from elsewhere. -->
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
@@ -51,12 +51,11 @@
       <div class="getapp" id="getapp" hidden>
         <a class="button second" id="get" href="" rel="noreferrer" hidden>Get StyleClick</a>
         <p class="stores" id="stores" hidden><a class="store" id="apple" href="" rel="noreferrer" hidden>App Store</a><a class="store" id="google" href="" rel="noreferrer" hidden>Google Play</a></p>
-        <p class="carry">Carry on where you left off. We copy this link so the app can pick it up.</p>
+        <p class="carry">Carry on where you left off: tapping this copies the link, so StyleClick can open it the first time you start the app.</p>
         <p class="said small" id="carried" aria-live="polite"></p>
       </div>
     </div>
     <div class="demo">
-      <p class="sr" id="demosaid">Swipe right on clothes you’d wear, left if not; the ones you like go on your list.</p>
       <div class="stage" aria-hidden="true">
         <svg class="defs" focusable="false">
           <symbol id="dress" viewBox="0 0 48 48"><path fill="currentColor" d="M19 4h2.5l1.5 7h2l1.5-7H29l1 9-3.5 5.5L35 44H13l8.5-25.5L18 13z"/></symbol>
@@ -71,7 +70,6 @@
             <div class="dcard c2"><i class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></i><span>Wool coat</span><b class="stamp pass">Pass</b></div>
             <div class="dcard c1"><i class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></i><span>Wrap dress</span><b class="stamp like">Like</b></div>
           </div>
-          <p class="hint"><span>← Pass</span><span>Like →</span></p>
         </div>
         <div class="picks">
           <p class="picks-title">Your picks</p>
@@ -79,6 +77,7 @@
           <div class="pick p2"><i class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></i><span>White trainers</span></div>
         </div>
       </div>
+      <p class="says" id="demosaid">Swipe each piece of clothing to the right if you’d wear it, or to the left if not. The ones you like go into your picks, and StyleClick finds you more like them.</p>
     </div>
     <div class="help" id="help">
       <p class="copyline"><button type="button" class="copy" id="copy" hidden>Copy link</button><span class="said muted small" id="copied" aria-live="polite"></span></p>

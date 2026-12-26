@@ -183,9 +183,9 @@ figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-to
   background: var(--soft); color: var(--ink); font-weight: 700; text-decoration: none;
 }
 /* The drawn demo under the card: what StyleClick does. Cards in the home page's clothing shapes are swiped right
-   (Like) and left (Pass), and the liked ones go into "Your picks". This is the still picture, which people who have
-   asked their phone for less motion see; for everyone else it moves once, for about four seconds (below). */
-.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+   (Like) and left (Pass), and the liked ones go into "Your picks", with one plain sentence under it. This is the still
+   picture, which people who have asked their phone for less motion see; for everyone else it moves once, for about
+   four seconds (below). */
 .demo { margin: 16px 0 0; }
 .stage {
   display: grid; grid-template-columns: minmax(112px, 132px) 1fr; gap: 18px; align-items: center; overflow: hidden;
@@ -209,11 +209,11 @@ figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-to
 .stage .c1 { transform: translateX(8px) rotate(6deg); }
 .stage .c2 { transform: translateX(-4px) rotate(-6deg); }
 .stage .c3, .stage .c4 { visibility: hidden; }
-.stage .hint { display: flex; justify-content: space-between; margin: 12px 2px 0; color: var(--muted); font-size: 13px; font-weight: 650; }
 .stage .picks { display: grid; gap: 10px; align-content: start; }
 .stage .picks-title { margin: 0; font-size: 15px; font-weight: 800; }
 .stage .pick { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; line-height: 1.2; }
 .stage .pick .ph { width: 40px; height: 40px; flex: none; border-radius: 11px; }
+.demo .says { color: var(--muted); font-size: 15px; text-align: center; margin: 12px 6px 0; }
 @media (prefers-reduced-motion: no-preference) {
   .stage .c3, .stage .c4 { visibility: visible; }
   .stage .c1 { animation: swipe-right 0.8s ease-in 0.8s both; }
