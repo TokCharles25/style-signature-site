@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<title>Someone sent you a StyleClick link</title>
-<meta name="description" content="StyleClick is coming soon. It's being tested now, by invitation.">
+<title>A link to open in StyleClick</title>
+<meta name="description" content="Swipe on clothes you like and find more of the clothes you love.">
 <link rel="stylesheet" href="/site.css">
 <script src="/link.js" defer></script>
 </head>
@@ -16,12 +16,12 @@
 <!-- The friend-link page: what a link shared from the StyleClick app shows on a phone without the app, or on a
      computer. GitHub Pages shows this file at every address that has no file of its own, so its style sheet and
      script are named from the top of the site (/site.css, /link.js).
-     - What's true today comes first: who sent it, and that StyleClick is being tested by invitation. The button for
-       people who already have the app comes after.
-     - link.js reads only what comes after '#', which a browser never sends to a server, and sends nothing anywhere.
-       It puts a sender's name in as plain text, cleaned as the app cleans names, or shows "Someone".
-     - "Open in StyleClick" is the app's own address, styleclick://, with the same path and details.
-       "Copy link" copies the https link, for "I have a link" in the app.
+     - link.js fills in the heading, the line under it and the button's words by kind of link (an invite, a list, a
+       guess, a game, a chip-in, a rating), with the name the link carries, read only from after '#', which a
+       browser never sends to a server. It sends nothing anywhere. Any other address says there's nothing there.
+     - The button is the app's own address, styleclick://, with the same path and details. "Copy link" copies the
+       https link, for "I have a link" in the app.
+     - The App Store and Google Play buttons show only once their links are set in link.js (STORE_LINKS).
      - The security policy above lets the page load only its own style sheet and script: nothing from elsewhere. -->
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
@@ -38,32 +38,17 @@
         <rect class="tile" x="38" y="16" width="56" height="56" rx="15"/>
         <text x="66" y="58" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800">s</text>
       </svg>
-      <h1><span id="who">Someone</span> sent you a StyleClick link</h1>
-      <p class="lead">StyleClick is coming soon. It’s being tested now, by invitation. Ask the person who sent this for an invite.</p>
-      <!-- Not links yet: the app isn't in the stores. -->
-      <div class="stores">
-        <div class="store">
-          <p class="os">iPhone</p>
-          <p><strong>App Store</strong></p>
-          <p><span class="pill">Coming soon</span></p>
-        </div>
-        <div class="store">
-          <p class="os">Android</p>
-          <p><strong>Google Play</strong></p>
-          <p><span class="pill">Coming soon</span></p>
-        </div>
-      </div>
+      <h1 id="heading">A link to open in StyleClick</h1>
+      <p class="lead" id="line">Swipe on clothes you like and find more of the clothes you love.</p>
+      <a class="button big" id="open" href="">Open in StyleClick</a>
+      <p class="stores" id="stores" hidden><a class="store" id="apple" href="" hidden>App Store</a><a class="store" id="google" href="" hidden>Google Play</a></p>
     </div>
-    <section class="have" aria-labelledby="have">
-      <h2 id="have">Already have the app?</h2>
-      <p class="actions-row"><a class="button" id="open" href="">Open in StyleClick</a><button type="button" class="copy" id="copy" hidden>Copy link</button></p>
-      <p class="said muted small" id="copied" aria-live="polite"></p>
+    <div class="help" id="help">
+      <p class="copyline"><button type="button" class="copy" id="copy" hidden>Copy link</button><span class="said muted small" id="copied" aria-live="polite"></span></p>
       <p class="muted small">Didn’t open? Copy the link, then paste it into “I have a link” in the app.</p>
       <p class="muted small">On a computer? Open the link on your phone.</p>
-    </section>
-    <section>
-      <p class="muted small">Not a link someone sent you? <a href="/">Go to the home page</a>.</p>
-    </section>
+    </div>
+    <p class="muted small newto">New to StyleClick? <a href="/">See how it works</a>.</p>
   </div>
 </main>
 <footer>

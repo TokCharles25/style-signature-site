@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="StyleClick learns your style in clothes, shoes, bags and jewellery as you swipe, then finds more of what you love from UK shops.">
+<meta name="description" content="Swipe on clothes you like and find more of the clothes you love. Send friends and family a list of what you'd love, so gifts land.">
 <meta name="color-scheme" content="light dark">
 <!-- Awin publisher verification: Awin -->
 <title>StyleClick</title>
@@ -13,6 +13,13 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<!-- Clothing shapes for the drawings of the app, drawn once here. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="dress" viewBox="0 0 48 48"><path fill="currentColor" d="M19 4h2.5l1.5 7h2l1.5-7H29l1 9-3.5 5.5L35 44H13l8.5-25.5L18 13z"/></symbol>
+  <symbol id="coat" viewBox="0 0 48 48"><path fill="currentColor" d="M17 5l7 5 7-5 9 5 4 30h-8l-2-16v20H14V24l-2 16H4l4-30z"/></symbol>
+  <symbol id="trainer" viewBox="0 0 48 48"><path fill="currentColor" d="M4 37v-6c0-6 2-11 4-13 4 2 9 1 12-3l3-3c4 5 11 9 18 10 3 1 4 4 4 7v8z"/></symbol>
+  <symbol id="hoops" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="14" cy="27" r="9"/><circle cx="34" cy="27" r="9"/></g></symbol>
+</svg>
 <header class="top">
   <div class="wrap">
     <a class="wordmark" href="index.html">styleclick</a>
@@ -22,15 +29,12 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="eyebrow">Coming soon to the UK</p>
-    <h1>Shopping that knows your taste</h1>
-    <p class="lead">Swipe through things you like. StyleClick learns what suits you, then finds pieces you'll love from the shops you already buy from.</p>
-    <span class="pill">In private testing before launch</span>
+    <h1>Swipe on clothes you like. Find more of the clothes you love.</h1>
+    <p class="lead">Send friends and family a list of what you’d love, so gifts land.</p>
   </div>
 
   <section id="how" aria-labelledby="how-title">
-    <p class="eyebrow">How it works</p>
-    <h2 id="how-title">A few swipes in, it starts to feel like yours</h2>
+    <h2 id="how-title">How it works</h2>
     <div class="steps">
       <div class="card"><span class="num">1</span><h3>Swipe</h3><p>Right if you'd wear it, left if not. Pick clothes, shoes and bags, or jewellery.</p></div>
       <div class="card"><span class="num">2</span><h3>We learn your style</h3><p>Every swipe teaches us what you love.</p></div>
@@ -41,69 +45,59 @@
       <figure>
         <div class="phone" aria-hidden="true">
           <div class="bar"><span class="mk">styleclick</span><span class="chip">Clothes</span></div>
-          <div class="deck"><div class="photo">Example product photo</div><div class="foot"><span>Brand name</span><span>£00</span></div></div>
+          <div class="count"><span>7 swipes to your first finds</span><span class="meter"><i></i></span></div>
+          <div class="deck"><div class="photo"><svg class="pic" viewBox="0 0 48 48"><use href="#dress"/></svg></div><div class="foot">Wrap dress</div></div>
           <div class="actions"><span>Undo</span><span>Pass</span><span class="like">Like</span><span>Love</span></div>
         </div>
-        <figcaption>Swipe through things picked for you</figcaption>
+        <figcaption>Your first finds come after 7 swipes</figcaption>
       </figure>
       <figure>
         <div class="phone" aria-hidden="true">
-          <div class="bar"><span class="mk">styleclick</span><span class="chip">You</span></div>
+          <div class="bar"><span class="mk">styleclick</span><span class="chip">My Style</span></div>
           <div class="sheet">
             <span class="label">Your Signature</span>
-            <span class="name">Your style, in a few words</span>
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>Clothes</span><span class="meter"><i class="m82"></i></span>
-            <span>Jewellery</span><span class="meter"><i class="m64"></i></span>
-            <span>Shoes &amp; bags</span><span class="meter"><i class="m48"></i></span>
+            <span class="quiet">After 20 swipes, you are</span>
+            <span class="name">Modern Minimalist</span>
+            <span class="quiet">Your palette</span>
+            <span class="swatches"><span><i class="sw-black"></i>Black</span><span><i class="sw-camel"></i>Camel</span><span><i class="sw-cream"></i>Cream</span></span>
+            <span class="fact"><b>Metal</b><span>Gold</span></span>
+            <span class="fact"><b>Materials</b><span>Linen, wool</span></span>
           </div>
         </div>
-        <figcaption>See your style, area by area</figcaption>
+        <figcaption>After 20 swipes: your colours, metal and materials</figcaption>
       </figure>
       <figure>
         <div class="phone" aria-hidden="true">
           <div class="bar"><span class="mk">styleclick</span><span class="chip">Saved</span></div>
           <div class="sheet">
-            <span class="label">Gift list</span>
-            <span class="name">What I'd love</span>
-            <span class="row"><span class="ph"></span><span><b>Brand name</b><small>Shop name · £00</small></span></span>
-            <span class="row"><span class="ph"></span><span><b>Brand name</b><small>Shop name · £00</small></span></span>
-            <span class="row"><span class="ph"></span><span><b>Brand name</b><small>Shop name · £00</small></span></span>
-            <span class="row"><span class="ph"></span><span><b>Brand name</b><small>Shop name · £00</small></span></span>
+            <span class="label">Your list</span>
+            <span class="name">You’ll love these</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></span>Wrap dress</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></span>Wool coat</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></span>White trainers</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></span>Gold hoops</span>
           </div>
         </div>
-        <figcaption>Share a list that gets gifts right</figcaption>
+        <figcaption>Your list, ready to send</figcaption>
       </figure>
     </div>
-    <p class="note">Drawings with placeholder products.</p>
   </section>
 
   <section id="shops" aria-labelledby="shops-title">
-    <p class="eyebrow">For shops and brands</p>
-    <h2 id="shops-title">How your products would appear</h2>
-    <p class="lead">We put products in front of people whose taste they suit, and send them to your site to buy.</p>
+    <h2 id="shops-title">For shops and brands</h2>
     <div class="card">
       <ul class="ticks">
         <li>Each product shows its brand, your shop name, the current price and a direct link to your site.</li>
-        <li>Products appear in personal picks, outfit ideas and gift lists.</li>
         <li>People buy on your site. We don't handle orders.</li>
-        <li>No voucher codes or cashback.</li>
-        <li>We don't bid on your brand name in search ads.</li>
-        <li>StyleClick is in private testing, so its audience is small for now.</li>
+        <li>No voucher codes or cashback, and we don't bid on your brand name in search ads.</li>
       </ul>
     </div>
-  </section>
-
-  <section aria-labelledby="about-title">
-    <p class="eyebrow">About</p>
-    <h2 id="about-title">Who's behind it</h2>
-    <div class="card"><p>StyleClick is an independent UK app run by Tok Charles. It's being built and tested privately ahead of a UK launch.</p></div>
   </section>
 </div>
 </main>
 <footer>
   <div class="wrap">
-    <p>StyleClick is run by Tok Charles in the UK. StyleClick may earn a small commission when you buy through links to partner shops, at no extra cost to you. Brand names belong to their owners.</p>
+    <p>StyleClick is run by Tok Charles in the UK. StyleClick may earn a small commission when you buy through links to partner shops, at no extra cost to you.</p>
     <p><a href="privacy.html">Privacy</a></p>
   </div>
 </footer>

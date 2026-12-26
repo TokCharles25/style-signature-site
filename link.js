@@ -1,13 +1,14 @@
 // The friend-link page (404.html): a link shared from the StyleClick app, opened on a phone without the app, or on
-// a computer.
+// a computer. It says what the person who sent it wants, by kind of link, with their name (Tok, 26 Dec 2026: "Maybe
+// Jess wants to know XYZ"), and its one button says what happens.
 // - It reads the link's details only here, in the browser, and only after '#': a browser never sends that part to a
 //   server. It never reads what comes after '?'.
 // - It sends nothing anywhere and keeps nothing: no network, no storage. The page's security policy blocks
 //   connections and outside files anyway. "Copy link" puts the link on her own phone's clipboard, nowhere else.
-// - "Open in StyleClick" is the app's own address (styleclick://) with the same path and details.
-// - A name goes on the page with textContent only, never as HTML, and only once it is cleaned as the app cleans one
-//   (its cleanName): nothing hidden, no direction flips, no web addresses, at most 20 letters. A name that fails the
-//   cleaning isn't shown: the page says "Someone".
+// - The button is the app's own address (styleclick://) with the same path and details.
+// - Words go on the page with textContent only, never as HTML. A name shows only once it is cleaned as the app cleans
+//   one (its cleanName): nothing hidden, no direction flips, no web addresses, at most 20 letters. A name that fails
+//   the cleaning isn't shown. An occasion shows only if it is one the app offers, in the page's own words.
 (function () {
   'use strict';
 
@@ -59,13 +60,23 @@
   /** What the app writes when there is no name. */
   const NO_NAME = ['My', 'A friend'];
 
-  /** Which part of each kind of link holds the sender's name, and whether the name is the part before its first '~'. */
-  function namePart(path) {
-    if (/^\/list(?:\/.*)?$/.test(path)) return { key: 'list', beforeTilde: true };
-    if (/^\/(?:invite|guess)(?:\/.*)?$/.test(path)) return { key: 'from', beforeTilde: false };
-    if (/^\/game\/[^/]+\/?$/.test(path)) return { key: 'vs', beforeTilde: true };
-    return null;
+  /** The kind of link at this path: list, invite, guess, rated, chipin or game; '' for any other address. */
+  function kindOf(path) {
+    const m = /^\/(list|invite|guess|rated|chipin)(?:\/.*)?$/.exec(path);
+    return m ? m[1] : /^\/game\/[^/]+\/?$/.test(path) ? 'game' : '';
   }
+
+  /**
+   * Which part of each kind of link holds the name it shows, and whether the name is the part before its first '~':
+   * the sender's, or for a chip-in the name of the person the gift is for. A rating carries no name.
+   */
+  const NAME_PARTS = {
+    list: { key: 'list', beforeTilde: true },
+    invite: { key: 'from', beforeTilde: false },
+    guess: { key: 'from', beforeTilde: false },
+    game: { key: 'vs', beforeTilde: true },
+    chipin: { key: 'for', beforeTilde: false },
+  };
 
   /** One part of what comes after '#', decoded, or '' (a '+' is a space, as in the app's own links). */
   function partAfterHash(hash, key) {
@@ -77,9 +88,10 @@
     return '';
   }
 
-  /** The sender's name from the link, cleaned, or '' when there is none or it fails the cleaning. */
-  function senderName(path, hash) {
-    const where = namePart(path);
+  /** The name the link carries, cleaned, or '' when there is none or it fails the cleaning. */
+  function nameIn(path, hash) {
+    const kind = kindOf(path);
+    const where = Object.hasOwn(NAME_PARTS, kind) ? NAME_PARTS[kind] : null;
     if (!where || !hash) return '';
     let raw = partAfterHash(hash.slice(0, 4000), where.key);
     if (where.beforeTilde) raw = raw.split('~')[0];
@@ -87,33 +99,131 @@
     return NO_NAME.includes(name) ? '' : name;
   }
 
+  // ---- What the page says ----
+
+  /** Tok's line (26 Dec 2026): what StyleClick does, in plain words. */
+  const SWIPE = 'Swipe on clothes you like and find more of the clothes you love.';
+
+  /**
+   * The occasions the app offers (Christmas, Birthday, Anniversary and Just because: src/screens/BuyFor.tsx), as the
+   * page words them. Any other occasion in a link isn't shown, so a made-up link can't add words of its own.
+   */
+  const OCCASIONS = {
+    christmas: { forIt: ' for Christmas', list: 'Christmas list' },
+    birthday: { forIt: ' for your birthday', list: 'birthday list' },
+    anniversary: { forIt: ' for your anniversary', list: 'anniversary list' },
+  };
+  function occasionIn(hash, key) {
+    const said = partAfterHash((hash || '').slice(0, 4000), key).trim().toLowerCase();
+    return Object.hasOwn(OCCASIONS, said) ? OCCASIONS[said] : null;
+  }
+
+  /** The heading, the line under it and the button's words, for the link at `path` with `hash` after '#'. */
+  function words(path, hash) {
+    const name = nameIn(path, hash);
+    switch (kindOf(path)) {
+      case 'invite': {
+        const o = occasionIn(hash, 'o');
+        return {
+          heading: `${name || 'Someone'} wants to know what to get you${o ? o.forIt : ''}`,
+          line: `${SWIPE} Your picks go back to ${name || 'the person who sent this'}.`,
+          button: 'Start swiping',
+        };
+      }
+      case 'list': {
+        const o = occasionIn(hash, 'on');
+        return {
+          heading: `${name ? `${name}’s` : 'A friend’s'} ${o ? o.list : 'gift list'}`,
+          line: `The clothes ${name || 'your friend'} would love, each with a link to the shop.`,
+          button: 'See the list',
+        };
+      }
+      case 'guess': return {
+        heading: `Can you guess which clothes ${name || 'your friend'} likes?`,
+        line: `Say whether ${name || 'your friend'} would like each piece, then see your score.`,
+        button: 'Start guessing',
+      };
+      case 'game': return {
+        heading: `${name || 'A friend'} put together an outfit. Can you do better?`,
+        line: 'Make your own outfit on the same budget, then see both side by side.',
+        button: 'Play',
+      };
+      case 'chipin': return {
+        heading: name ? `Chip in on a gift for ${name}` : 'Chip in on a gift',
+        line: 'See the gift and who’s in so far, then say how much you’ll put in.',
+        button: 'Chip in',
+      };
+      case 'rated': {
+        const stars = partAfterHash((hash || '').slice(0, 4000), 's');
+        return {
+          heading: /^[1-5]$/.test(stars) ? `Your list got ${stars} out of 5` : 'Your list got a rating',
+          line: 'That’s for how well it knows you. Add the rating to your app to keep it.',
+          button: 'Add the rating',
+        };
+      }
+      default: return {
+        heading: 'There’s nothing at this address',
+        line: 'Check the link, or see what StyleClick does.',
+        button: 'Go to the home page',
+      };
+    }
+  }
+
+  /**
+   * The app's pages in the two stores. Empty until the app is in each store: set each here, in this one place, and
+   * its button shows under the main one. Only an address on that store's own site is used.
+   */
+  const STORE_LINKS = { apple: '', google: '' };
+  const STORE_SITES = { apple: 'https://apps.apple.com/', google: 'https://play.google.com/store/apps/' };
+
   // ---- The page ----
 
-  /** The app's own paths: every kind of link the app makes (a list, an invite, a guess, a rating, a chip-in, a game). */
-  const APP_PATH = /^\/(?:list|invite|guess|rated|chipin)(?:\/.*)?$|^\/game\/[^/]+\/?$/;
   /** Everything after the site's own address, as the browser already wrote it: path, '?' part and '#' part, unread. */
   const SITE = /^[a-z][a-z0-9+.-]*:\/\/[^/]*\//i;
 
   /**
-   * The app's own address for this link: styleclick:// with the same path and details. Safari keeps a link to the
-   * same website in Safari, so the https link would only reload this page. Not a link: the
-   * app opens at its start.
+   * Where the button goes: for a link from the app, the app's own address, styleclick://, with the same path and
+   * details (Safari keeps a link to the same website in Safari, so the https link would only reload this page); for
+   * any other address, the home page.
    */
-  const appAddress = (loc) => (APP_PATH.test(loc.pathname) ? loc.href.replace(SITE, 'styleclick://') : 'styleclick://');
+  const buttonTo = (loc) => (kindOf(loc.pathname) ? loc.href.replace(SITE, 'styleclick://') : '/');
 
   /** Fills in the page from the link. Run again when only the part after '#' changes. */
   function show(doc, loc) {
-    const who = doc.getElementById('who');
-    if (who) who.textContent = senderName(loc.pathname, loc.hash) || 'Someone';
+    const w = words(loc.pathname, loc.hash);
+    const put = (id, text) => { const el = doc.getElementById(id); if (el) el.textContent = text; };
+    put('heading', w.heading);
+    put('line', w.line);
+    doc.title = `${w.heading} · StyleClick`;
     const open = doc.getElementById('open');
-    if (open) open.href = appAddress(loc);
+    if (open) {
+      open.textContent = w.button;
+      open.href = buttonTo(loc);
+    }
+    const help = doc.getElementById('help');
+    if (help) help.hidden = !kindOf(loc.pathname);
+  }
+
+  /** The store buttons, once their links are set above. */
+  function showStores(doc) {
+    let any = false;
+    for (const id of ['apple', 'google']) {
+      const a = doc.getElementById(id);
+      const href = STORE_LINKS[id];
+      if (!a || typeof href !== 'string' || !href.startsWith(STORE_SITES[id])) continue;
+      a.href = href;
+      a.hidden = false;
+      any = true;
+    }
+    const box = doc.getElementById('stores');
+    if (box) box.hidden = !any;
   }
 
   /** "Copy link": the https link, for pasting into "I have a link" in the app. It stays on her phone. */
   function offerCopy(doc, loc, clipboard) {
     const copy = doc.getElementById('copy');
     const said = doc.getElementById('copied');
-    if (!copy || !said || !clipboard) return;
+    if (!copy || !said || !clipboard || !kindOf(loc.pathname)) return;
     copy.hidden = false;
     copy.addEventListener('click', () => clipboard.writeText(loc.href).then(
       () => { said.textContent = 'Copied'; },
@@ -121,9 +231,10 @@
     ));
   }
 
-  if (typeof module === 'object' && module && module.exports) module.exports = { cleanName, senderName };
+  if (typeof module === 'object' && module && module.exports) module.exports = { cleanName, nameIn, words };
   else {
     show(document, location);
+    showStores(document);
     offerCopy(document, location, navigator.clipboard);
     window.addEventListener('hashchange', () => show(document, location));
   }
