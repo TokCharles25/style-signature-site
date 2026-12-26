@@ -21,7 +21,14 @@
        browser never sends to a server. It sends nothing anywhere. Any other address says there's nothing there.
      - The button is the app's own address, styleclick://, with the same path and details. "Copy link" copies the
        https link, for "I have a link" in the app.
-     - The App Store and Google Play buttons show only once their links are set in link.js (STORE_LINKS).
+     - "Get StyleClick" shows only once the store links are set in link.js (STORE_LINKS), on a link from the app:
+       one button to this phone's store, or both stores' buttons on a computer. Before it opens the store it copies
+       the link to her phone's clipboard, so the app can carry on where she left off. The store's address is only the
+       one set; nothing of the link goes with it, and no referrer.
+     - The drawn demo under the card shows what the app does: cards swiped right (Like) and left (Pass), and the liked
+       ones in "Your picks". The clothing shapes are the home page's: no brands, prices or photos. It moves once, for a
+       few seconds, only for people who haven't asked their phone for less motion; for them it's a still picture.
+       Screen readers hear one plain sentence instead (link.js words it).
      - The security policy above lets the page load only its own style sheet and script: nothing from elsewhere. -->
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
@@ -41,7 +48,37 @@
       <h1 id="heading">A link to open in StyleClick</h1>
       <p class="lead" id="line">Swipe on clothes you like and find more of the clothes you love.</p>
       <a class="button big" id="open" href="">Open in StyleClick</a>
-      <p class="stores" id="stores" hidden><a class="store" id="apple" href="" hidden>App Store</a><a class="store" id="google" href="" hidden>Google Play</a></p>
+      <div class="getapp" id="getapp" hidden>
+        <a class="button second" id="get" href="" rel="noreferrer" hidden>Get StyleClick</a>
+        <p class="stores" id="stores" hidden><a class="store" id="apple" href="" rel="noreferrer" hidden>App Store</a><a class="store" id="google" href="" rel="noreferrer" hidden>Google Play</a></p>
+        <p class="carry">Carry on where you left off. We copy this link so the app can pick it up.</p>
+        <p class="said small" id="carried" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="demo">
+      <p class="sr" id="demosaid">Swipe right on clothes you’d wear, left if not; the ones you like go on your list.</p>
+      <div class="stage" aria-hidden="true">
+        <svg class="defs" focusable="false">
+          <symbol id="dress" viewBox="0 0 48 48"><path fill="currentColor" d="M19 4h2.5l1.5 7h2l1.5-7H29l1 9-3.5 5.5L35 44H13l8.5-25.5L18 13z"/></symbol>
+          <symbol id="coat" viewBox="0 0 48 48"><path fill="currentColor" d="M17 5l7 5 7-5 9 5 4 30h-8l-2-16v20H14V24l-2 16H4l4-30z"/></symbol>
+          <symbol id="trainer" viewBox="0 0 48 48"><path fill="currentColor" d="M4 37v-6c0-6 2-11 4-13 4 2 9 1 12-3l3-3c4 5 11 9 18 10 3 1 4 4 4 7v8z"/></symbol>
+          <symbol id="hoops" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="14" cy="27" r="9"/><circle cx="34" cy="27" r="9"/></g></symbol>
+        </svg>
+        <div class="swipe">
+          <div class="deck">
+            <div class="dcard c4"><i class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></i><span>Gold hoops</span></div>
+            <div class="dcard c3"><i class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></i><span>White trainers</span><b class="stamp like">Like</b></div>
+            <div class="dcard c2"><i class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></i><span>Wool coat</span><b class="stamp pass">Pass</b></div>
+            <div class="dcard c1"><i class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></i><span>Wrap dress</span><b class="stamp like">Like</b></div>
+          </div>
+          <p class="hint"><span>← Pass</span><span>Like →</span></p>
+        </div>
+        <div class="picks">
+          <p class="picks-title">Your picks</p>
+          <div class="pick p1"><i class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></i><span>Wrap dress</span></div>
+          <div class="pick p2"><i class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></i><span>White trainers</span></div>
+        </div>
+      </div>
     </div>
     <div class="help" id="help">
       <p class="copyline"><button type="button" class="copy" id="copy" hidden>Copy link</button><span class="said muted small" id="copied" aria-live="polite"></span></p>

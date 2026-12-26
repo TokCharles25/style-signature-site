@@ -5,6 +5,9 @@
 //   server. It never reads what comes after '?'.
 // - It sends nothing anywhere and keeps nothing: no network, no storage. The page's security policy blocks
 //   connections and outside files anyway. "Copy link" puts the link on her own phone's clipboard, nowhere else.
+// - "Get StyleClick" (Tok, 26 Dec 2026: "carry on where you left off"), once the store links are set: it copies the
+//   link to her clipboard too, then opens the store at the address set below, with nothing of the link added. It
+//   reads which kind of phone it is (navigator.userAgent) only to pick the store, here in the browser.
 // - The button is the app's own address (styleclick://) with the same path and details.
 // - Words go on the page with textContent only, never as HTML. A name shows only once it is cleaned as the app cleans
 //   one (its cleanName): nothing hidden, no direction flips, no web addresses, at most 20 letters. A name that fails
@@ -153,7 +156,7 @@
 
   /**
    * The app's pages in the two stores. Empty until the app is in each store: set each here, in this one place, and
-   * its button shows under the main one. Only an address on that store's own site is used.
+   * "Get StyleClick" shows under the main button. Only an address on that store's own site is used, exactly as set.
    */
   const STORE_LINKS = { apple: '', google: '' };
   const STORE_SITES = { apple: 'https://apps.apple.com/', google: 'https://play.google.com/store/apps/' };
@@ -170,12 +173,20 @@
    */
   const buttonTo = (loc) => (kindOf(loc.pathname) ? loc.href.replace(SITE, 'styleclick://') : '/');
 
+  /** The one plain sentence screen readers hear for the drawn demo, which is hidden from them. */
+  function demoSays(path, hash) {
+    const swipe = 'Swipe right on clothes you’d wear, left if not;';
+    if (kindOf(path) === 'invite') return `${swipe} your picks go back to ${nameIn(path, hash) || 'the person who sent this'}.`;
+    return `${swipe} the ones you like go on your list.`;
+  }
+
   /** Fills in the page from the link. Run again when only the part after '#' changes. */
   function show(doc, loc) {
     const w = words(loc.pathname, loc.hash);
     const put = (id, text) => { const el = doc.getElementById(id); if (el) el.textContent = text; };
     put('heading', w.heading);
     put('line', w.line);
+    put('demosaid', demoSays(loc.pathname, loc.hash));
     doc.title = `${w.heading} · StyleClick`;
     const open = doc.getElementById('open');
     if (open) {
@@ -186,19 +197,59 @@
     if (help) help.hidden = !kindOf(loc.pathname);
   }
 
-  /** The store buttons, once their links are set above. */
-  function showStores(doc) {
-    let any = false;
-    for (const id of ['apple', 'google']) {
-      const a = doc.getElementById(id);
-      const href = STORE_LINKS[id];
-      if (!a || typeof href !== 'string' || !href.startsWith(STORE_SITES[id])) continue;
+  /** A store's link once it is set above, and only if it is on that store's own site; '' until then. */
+  function storeLink(id) {
+    const href = STORE_LINKS[id];
+    return typeof href === 'string' && href.startsWith(STORE_SITES[id]) ? href : '';
+  }
+
+  /** This phone's store: 'apple' on an iPhone or iPad (an iPad says it's a Mac with a touch screen), 'google' on Android, '' anywhere else. */
+  function storeFor(device) {
+    const says = String(device.userAgent || '');
+    if (/iPhone|iPad|iPod/.test(says) || (/Macintosh/.test(says) && Number(device.maxTouchPoints) > 1)) return 'apple';
+    if (/Android/.test(says)) return 'google';
+    return '';
+  }
+
+  /**
+   * "Get StyleClick", once the store links are set, on a link from the app: one button to this phone's store, or both
+   * stores' buttons anywhere else. Tapping one copies the link to her clipboard first, so the app can offer to carry
+   * on where she left off, then goes to the store's address as set above: nothing of the link goes with it, and the
+   * page sends no referrer. If copying fails, or there's no clipboard, it goes all the same.
+   */
+  function offerApp(doc, loc, device, go) {
+    const box = doc.getElementById('getapp');
+    if (!box || !kindOf(loc.pathname)) return;
+    const said = doc.getElementById('carried');
+    const say = (text) => { if (said) said.textContent = text; };
+    let copying = false;
+    const leaveFor = (href) => (event) => {
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      if (copying || !device.clipboard) { go(href); return; }
+      copying = true;
+      device.clipboard.writeText(loc.href).then(
+        () => { copying = false; say('We’ve copied your link so the app can pick up where you left off.'); go(href); },
+        () => { copying = false; say('Couldn’t copy your link: copy the address at the top, then paste it into “I have a link” in the app.'); go(href); },
+      );
+    };
+    const offer = (id) => {
+      const a = doc.getElementById(id === 'mine' ? 'get' : id);
+      const href = storeLink(id === 'mine' ? mine : id);
+      if (!a || !href) return false;
       a.href = href;
       a.hidden = false;
-      any = true;
+      a.addEventListener('click', leaveFor(href));
+      return true;
+    };
+    const mine = storeFor(device);
+    let any = false;
+    if (mine) any = offer('mine');
+    else {
+      for (const id of ['apple', 'google']) any = offer(id) || any;
+      const stores = doc.getElementById('stores');
+      if (stores) stores.hidden = !any;
     }
-    const box = doc.getElementById('stores');
-    if (box) box.hidden = !any;
+    box.hidden = !any;
   }
 
   /** "Copy link": the https link, for pasting into "I have a link" in the app. It stays on her phone. */
@@ -216,7 +267,8 @@
   if (typeof module === 'object' && module && module.exports) module.exports = { cleanName, nameIn, words };
   else {
     show(document, location);
-    showStores(document);
+    offerApp(document, location, { clipboard: navigator.clipboard, userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints },
+      (href) => location.assign(href));
     offerCopy(document, location, navigator.clipboard);
     window.addEventListener('hashchange', () => show(document, location));
   }

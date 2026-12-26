@@ -167,13 +167,79 @@ figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-to
   box-shadow: var(--button-shadow);
 }
 .button.big { display: flex; min-height: 58px; font-size: 19px; margin: 18px 0 4px; }
-/* The store buttons, shown by link.js only once their links are set. */
+.button[hidden] { display: none; }
+/* "Get StyleClick" (Tok, 26 Dec 2026: "carry on where you left off"), shown by link.js only once the store links are
+   set: one quieter button to this phone's store, or both stores' buttons on a computer. */
+.getapp { margin: 12px 0 0; }
+.getapp[hidden] { display: none; }
+.button.second { display: flex; width: 100%; background: var(--soft); color: var(--blue); box-shadow: none; border: 1.5px solid var(--line); }
+.button.second[hidden] { display: none; } /* hidden must win over display: flex above */
+.carry { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+.getapp .said { margin: 6px 0 0; }
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 0; }
 .stores[hidden], .store[hidden] { display: none; }
 .store {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 16px;
   background: var(--soft); color: var(--ink); font-weight: 700; text-decoration: none;
 }
+/* The drawn demo under the card: what StyleClick does. Cards in the home page's clothing shapes are swiped right
+   (Like) and left (Pass), and the liked ones go into "Your picks". This is the still picture, which people who have
+   asked their phone for less motion see; for everyone else it moves once, for about four seconds (below). */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.demo { margin: 16px 0 0; }
+.stage {
+  display: grid; grid-template-columns: minmax(112px, 132px) 1fr; gap: 18px; align-items: center; overflow: hidden;
+  background: var(--surface); border-radius: 24px; padding: 18px; box-shadow: var(--card-shadow); color: var(--ink);
+}
+.stage .deck { position: relative; z-index: 1; height: 172px; } /* the cards fly over "Your picks", not under it */
+.stage .dcard {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: 7px 7px 9px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; box-shadow: 0 4px 10px #244c7a1f;
+  font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center;
+}
+.stage .ph { display: grid; place-items: center; border-radius: 12px; background: linear-gradient(150deg, var(--ph1), var(--ph2)); }
+.stage .dcard .ph { flex: 1; }
+.stage .ph svg { width: 62%; height: 62%; color: var(--shape); }
+.stage .stamp {
+  position: absolute; top: 14px; padding: 1px 7px; border: 2.5px solid; border-radius: 8px; background: var(--surface);
+  font-size: 13px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.stage .stamp.like { left: 10px; color: var(--blue); transform: rotate(-12deg); }
+.stage .stamp.pass { right: 10px; color: var(--muted); transform: rotate(12deg); }
+.stage .c1 { transform: translateX(8px) rotate(6deg); }
+.stage .c2 { transform: translateX(-4px) rotate(-6deg); }
+.stage .c3, .stage .c4 { visibility: hidden; }
+.stage .hint { display: flex; justify-content: space-between; margin: 12px 2px 0; color: var(--muted); font-size: 13px; font-weight: 650; }
+.stage .picks { display: grid; gap: 10px; align-content: start; }
+.stage .picks-title { margin: 0; font-size: 15px; font-weight: 800; }
+.stage .pick { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; line-height: 1.2; }
+.stage .pick .ph { width: 40px; height: 40px; flex: none; border-radius: 11px; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage .c3, .stage .c4 { visibility: visible; }
+  .stage .c1 { animation: swipe-right 0.8s ease-in 0.8s both; }
+  .stage .c2 { animation: swipe-left 0.8s ease-in 1.8s both; }
+  .stage .c3 { animation: swipe-right 0.8s ease-in 2.8s both; }
+  .stage .c1 .stamp { animation: stamp 0.25s ease-out 0.85s both; }
+  .stage .c2 .stamp { animation: stamp 0.25s ease-out 1.85s both; }
+  .stage .c3 .stamp { animation: stamp 0.25s ease-out 2.85s both; }
+  .stage .p1 { animation: pick 0.4s ease-out 1.4s both; }
+  .stage .p2 { animation: pick 0.4s ease-out 3.4s both; }
+}
+@keyframes swipe-right {
+  0% { transform: none; }
+  35% { transform: translateX(8px) rotate(5deg); }
+  80% { opacity: 1; }
+  100% { transform: translateX(190%) rotate(22deg); opacity: 0; }
+}
+@keyframes swipe-left {
+  0% { transform: none; }
+  35% { transform: translateX(-8px) rotate(-5deg); }
+  80% { opacity: 1; }
+  100% { transform: translateX(-190%) rotate(-22deg); opacity: 0; }
+}
+@keyframes stamp { from { opacity: 0; scale: 1.4; } to { opacity: 1; scale: 1; } }
+@keyframes pick { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
 .help { margin: 22px 0 0; }
 .help[hidden] { display: none; }
 .copyline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
