@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Like a dating app, but for clothes. Swipe on clothes you like and find more of the clothes you love. Send friends and family a list of what you'd love, so gifts land.">
+<meta name="description" content="Like a dating app for clothes. Swipe on clothes you like and find more of the clothes you love.">
 <meta name="color-scheme" content="light dark">
 <!-- Awin publisher verification: Awin -->
 <title>StyleClick</title>
@@ -29,28 +29,37 @@
 <main id="main">
 <div class="wrap">
   <div class="hero">
-    <p class="tagline">Like a dating app, but for clothes.</p>
     <h1>Swipe on clothes you like. Find more of the clothes you love.</h1>
-    <p class="lead">Send friends and family a list of what you’d love, so gifts land.</p>
   </div>
 
   <section id="how" aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
+    <p class="tagline under">Like a dating app for clothes.</p>
     <div class="steps">
       <div class="card"><span class="num">1</span><h3>Swipe</h3><p>Right if you'd wear it, left if not. Pick clothes, shoes and bags, or jewellery.</p></div>
       <div class="card"><span class="num">2</span><h3>We learn your style</h3><p>Every swipe teaches us what you love.</p></div>
       <div class="card"><span class="num">3</span><h3>Find more of the clothes you love</h3><p>Picked for you from UK shops.</p></div>
-      <div class="card"><span class="num">4</span><h3>Share your list</h3><p>Send friends and family a list of what you'd really like, so gifts land.</p></div>
+      <div class="card"><span class="num">4</span><h3>Share your list</h3><p>Friends and family can see what you'd love, so they know what to get you.</p></div>
     </div>
     <div class="phones" role="group" aria-label="Drawings of the app">
       <figure>
         <div class="phone" aria-hidden="true">
           <div class="bar"><span class="mk">styleclick</span><span class="chip">Clothes</span></div>
           <div class="count"><span>7 swipes to your first finds</span><span class="meter"><i></i></span></div>
-          <div class="deck"><div class="photo"><svg class="pic" viewBox="0 0 48 48"><use href="#dress"/></svg></div><div class="foot">Wrap dress</div></div>
+          <div class="deck"><div class="photo"><svg class="pic" viewBox="0 0 48 48"><use href="#dress"/></svg></div><div class="foot"><span>Wrap dress</span><span class="pr">£48</span></div><div class="at">Available at Wrenfield</div></div>
           <div class="actions"><span>Undo</span><span>Pass</span><span class="like">Like</span><span>Love</span></div>
         </div>
         <figcaption>Your first finds come after 7 swipes</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" aria-hidden="true">
+          <div class="bar"><span class="mk">styleclick</span><span class="chip">Shop</span></div>
+          <div class="sheet shop">
+            <span class="name">Based on your likes, you’ll love these</span>
+            <span class="grid"><span class="item"><span class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></span><b>Wool coat</b><span class="pr">£120</span><span class="at">Available at Ashby &amp; Lowe</span></span><span class="item"><span class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></span><b>White trainers</b><span class="pr">£65</span><span class="at">Available at Halden Row</span></span><span class="item"><span class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></span><b>Wrap dress</b><span class="pr">£48</span><span class="at">Available at Wrenfield</span></span><span class="item"><span class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></span><b>Gold hoops</b><span class="pr">£25</span><span class="at">Available at Corran</span></span></span>
+          </div>
+        </div>
+        <figcaption>Your shop: new finds picked from your likes</figcaption>
       </figure>
       <figure>
         <div class="phone" aria-hidden="true">
@@ -73,14 +82,23 @@
           <div class="sheet">
             <span class="label">Your list</span>
             <span class="name">You’ll love these</span>
-            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></span>Wrap dress</span>
-            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></span>Wool coat</span>
-            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></span>White trainers</span>
-            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></span>Gold hoops</span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#dress"/></svg></span><span class="nm">Wrap dress</span><span class="pr">£48</span></span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#coat"/></svg></span><span class="nm">Wool coat</span><span class="pr">£120</span></span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#trainer"/></svg></span><span class="nm">White trainers</span><span class="pr">£65</span></span>
+            <span class="row"><span class="ph"><svg viewBox="0 0 48 48"><use href="#hoops"/></svg></span><span class="nm">Gold hoops</span><span class="pr">£25</span></span>
           </div>
         </div>
         <figcaption>Your list, ready to send</figcaption>
       </figure>
+    </div>
+    <p class="muted small examples">Example screens. The clothes, prices and shops shown are made up.</p>
+  </section>
+
+  <section id="gifts" aria-labelledby="gifts-title">
+    <h2 id="gifts-title">Find out what they <em>really</em> want for Christmas</h2>
+    <div class="steps">
+      <div class="card"><h3>Ask them</h3><p>Send them a StyleClick link. They swipe on clothes they'd wear, and their picks come back to you, each with a link to the shop.</p></div>
+      <div class="card"><h3>Or share yours</h3><p>Share your list with friends and family, so they know what to get you.</p></div>
     </div>
   </section>
 

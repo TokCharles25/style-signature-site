@@ -90,6 +90,7 @@ p { margin: 0 0 14px; }
 .hero h1 { font-size: clamp(34px, 8.8vw, 52px); margin-top: 6px; }
 /* Tok's line above the home page's heading (26 Dec 2026), quiet and in his own capitals. */
 .tagline { color: var(--blue); font-size: 17px; font-weight: 700; margin: 10px 0 0; }
+.tagline.under { margin: -4px 0 18px; font-size: 19px; }
 
 /* White cards on the pale blue stage, as in the app. */
 section { margin: 40px 0 0; }
@@ -152,6 +153,18 @@ figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-to
 .phone .row { display: flex; gap: 10px; align-items: center; font-weight: 650; font-size: 13px; }
 .phone .row .ph { width: 44px; height: 44px; flex: none; border-radius: 12px; background: linear-gradient(150deg, var(--ph1), var(--ph2)); display: grid; place-items: center; }
 .phone .row .ph svg { width: 32px; height: 32px; color: var(--shape); }
+.phone .foot { display: flex; justify-content: space-between; gap: 6px; }
+.phone .pr { font-weight: 750; }
+.phone .at { color: var(--muted); font-size: 10.5px; padding: 0 4px 2px; }
+.phone .row .nm { flex: 1; }
+.phone .sheet.shop { padding: 12px; gap: 10px; }
+.phone .shop .name { font-size: 17px; }
+.phone .shop .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
+.phone .shop .item { display: grid; gap: 1px; font-size: 11px; }
+.phone .shop .item .ph { height: 74px; border-radius: 12px; background: linear-gradient(150deg, var(--ph1), var(--ph2)); display: grid; place-items: center; margin-bottom: 3px; overflow: hidden; }
+.phone .shop .item .ph svg { width: 44px; height: 44px; color: var(--shape); }
+.phone .shop .item .at { padding: 0; font-size: 9.5px; }
+.examples { text-align: center; margin-top: 14px; }
 
 /* The friend-link page (404.html). */
 .hello { background: var(--surface); border-radius: 28px; padding: 26px 22px 22px; box-shadow: var(--card-shadow); text-align: center; margin-top: 8px; }
