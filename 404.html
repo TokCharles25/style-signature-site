@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Someone sent you a StyleClick link</title>
+<meta name="description" content="Open it in the StyleClick app.">
+<link rel="stylesheet" href="/link.css">
+<script src="/link.js" defer></script>
+</head>
+<body>
+<!-- The friend-link page: what a link shared from the StyleClick app shows on a phone without the app, or on a
+     computer. GitHub Pages shows this file at every address that has no file of its own, so its style sheet and
+     script are named from the top of the site (/link.css, /link.js).
+     - link.js reads only what comes after '#', which a browser never sends to a server, and sends nothing anywhere.
+       It puts a sender's name in as plain text, cleaned as the app cleans names, or shows "Someone".
+     - "Open in StyleClick" is the app's own address, styleclick://, with the same path and details.
+       "Copy link" copies the https link, for "I have a link" in the app.
+     - The security policy above lets the page load only its own style sheet and script: nothing from elsewhere. -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="/">styleclick</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hello">
+      <svg class="mark" viewBox="0 0 132 96" aria-hidden="true" focusable="false">
+        <rect x="10" y="20" width="46" height="62" rx="12" fill="#ffffff" stroke="#d6e2f1" stroke-width="2" transform="rotate(-12 33 51)"/>
+        <rect x="76" y="20" width="46" height="62" rx="12" fill="#ffffff" stroke="#d6e2f1" stroke-width="2" transform="rotate(12 99 51)"/>
+        <rect x="38" y="16" width="56" height="56" rx="15" fill="#173cff"/>
+        <text x="66" y="58" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#ffffff">s</text>
+      </svg>
+      <h1><span id="who">Someone</span> sent you a StyleClick link</h1>
+      <a class="button big" id="open" href="">Open in StyleClick</a>
+      <p class="copyline"><button type="button" class="copy" id="copy" hidden>Copy link</button><span class="said muted small" id="copied" aria-live="polite"></span></p>
+      <p class="muted small">Didn’t open? Copy the link, then paste it into “I have a link” in the app.</p>
+      <p class="muted small">On a computer? Open the link on your phone.</p>
+    </div>
+    <section aria-labelledby="get">
+      <h2 id="get">Don’t have the app yet?</h2>
+      <p>StyleClick is being tested now, by invitation. Ask the person who sent this for an invite.</p>
+      <!-- Not links yet: the app isn't in the stores. -->
+      <div class="stores">
+        <div class="store">
+          <p class="os">iPhone</p>
+          <p><strong>App Store</strong></p>
+          <p><span class="pill">Coming soon</span></p>
+        </div>
+        <div class="store">
+          <p class="os">Android</p>
+          <p><strong>Google Play</strong></p>
+          <p><span class="pill">Coming soon</span></p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <p class="muted small">Not a link someone sent you? <a href="/">Go to the home page</a>.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>StyleClick is run by Tok Charles in the UK.</p>
+    <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>
