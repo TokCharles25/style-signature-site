@@ -114,11 +114,11 @@ ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 0.62em; w
 /* Drawings of the app's screens, in the app's own words, with plain clothing shapes: no product photos, brand
    names or prices. The shapes are drawn once (the hidden .defs drawing) and used in each phone. */
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.phones { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); justify-items: center; margin: 30px 0 0; }
+.phones { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); justify-items: center; margin: 30px 0 0; }
 figure { margin: 0; width: 240px; max-width: 100%; }
 figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 10px; }
 .phone {
-  height: 400px; padding: 14px; border-radius: 34px; border: 6px solid var(--ink); overflow: hidden;
+  height: 420px; padding: 14px; border-radius: 34px; border: 6px solid var(--ink); overflow: hidden;
   background: linear-gradient(180deg, var(--stage-top), var(--stage-bottom)); display: flex; flex-direction: column; gap: 10px;
   font-size: 12px; color: var(--ink);
 }
@@ -156,12 +156,12 @@ figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-to
 .phone .foot { display: flex; justify-content: space-between; gap: 6px; }
 .phone .pr { font-weight: 750; }
 .phone .at { color: var(--muted); font-size: 10.5px; padding: 0 4px 2px; }
-.phone .row .nm { flex: 1; }
+.phone .row .nm { flex: 1; display: grid; line-height: 1.25; }
 .phone .sheet.shop { padding: 12px; gap: 10px; }
-.phone .shop .name { font-size: 17px; }
-.phone .shop .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
-.phone .shop .item { display: grid; gap: 1px; font-size: 11px; }
-.phone .shop .item .ph { height: 74px; border-radius: 12px; background: linear-gradient(150deg, var(--ph1), var(--ph2)); display: grid; place-items: center; margin-bottom: 3px; overflow: hidden; }
+.phone .shop .name { font-size: 16px; }
+.phone .shop .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phone .shop .item { display: grid; gap: 1px; font-size: 11px; line-height: 1.2; align-content: start; }
+.phone .shop .item .ph { height: 60px; border-radius: 12px; background: linear-gradient(150deg, var(--ph1), var(--ph2)); display: grid; place-items: center; margin-bottom: 3px; overflow: hidden; }
 .phone .shop .item .ph svg { width: 44px; height: 44px; color: var(--shape); }
 .phone .shop .item .at { padding: 0; font-size: 9.5px; }
 .examples { text-align: center; margin-top: 14px; }
