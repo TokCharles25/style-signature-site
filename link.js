@@ -8,7 +8,9 @@
 // - The button is the app's own address (styleclick://) with the same path and details.
 // - Words go on the page with textContent only, never as HTML. A name shows only once it is cleaned as the app cleans
 //   one (its cleanName): nothing hidden, no direction flips, no web addresses, at most 20 letters. A name that fails
-//   the cleaning isn't shown. An occasion shows only if it is one the app offers, in the page's own words.
+//   the cleaning isn't shown.
+// - The words are standard (Tok, 26 Dec 2026: "we need a standard message"): an occasion in a link is never read or
+//   shown. A sender's own words go only in what they send, never onto this page.
 (function () {
   'use strict';
 
@@ -104,50 +106,20 @@
   /** Tok's line (26 Dec 2026): what StyleClick does, in plain words. */
   const SWIPE = 'Swipe on clothes you like and find more of the clothes you love.';
 
-  /**
-   * The occasions the app offers (Christmas, Birthday, Anniversary and Just because: src/screens/BuyFor.tsx; then
-   * Valentine's Day, Mother's Day and Father's Day, from the calendar: Gifts, 26 Dec 2026), as the page words them.
-   * Each is found by its name in small letters, with no apostrophes and single spaces, so "Mother’s Day" and
-   * "Mother's Day" read the same. Any other occasion in a link isn't shown, so a made-up link can't add words of its
-   * own. "Just because" has no words: the page says no occasion.
-   */
-  const VALENTINES = { forIt: ' for Valentine’s Day', list: 'Valentine’s Day list' };
-  const MOTHERS = { forIt: ' for Mother’s Day', list: 'Mother’s Day list' };
-  const OCCASIONS = {
-    christmas: { forIt: ' for Christmas', list: 'Christmas list' },
-    birthday: { forIt: ' for your birthday', list: 'birthday list' },
-    anniversary: { forIt: ' for your anniversary', list: 'anniversary list' },
-    'valentines day': VALENTINES,
-    valentines: VALENTINES,
-    'mothers day': MOTHERS,
-    'mothering sunday': MOTHERS, // the UK's own name for Mother's Day
-    'fathers day': { forIt: ' for Father’s Day', list: 'Father’s Day list' },
-  };
-  function occasionIn(hash, key) {
-    const said = partAfterHash((hash || '').slice(0, 4000), key).toLowerCase().replace(/['’‘`]/g, '').replace(/\s+/g, ' ').trim();
-    return Object.hasOwn(OCCASIONS, said) ? OCCASIONS[said] : null;
-  }
-
   /** The heading, the line under it and the button's words, for the link at `path` with `hash` after '#'. */
   function words(path, hash) {
     const name = nameIn(path, hash);
     switch (kindOf(path)) {
-      case 'invite': {
-        const o = occasionIn(hash, 'o');
-        return {
-          heading: `${name || 'Someone'} wants to know what to get you${o ? o.forIt : ''}`,
-          line: `${SWIPE} Your picks go back to ${name || 'the person who sent this'}.`,
-          button: 'Start swiping',
-        };
-      }
-      case 'list': {
-        const o = occasionIn(hash, 'on');
-        return {
-          heading: `${name ? `${name}’s` : 'A friend’s'} ${o ? o.list : 'gift list'}`,
-          line: `The clothes ${name || 'your friend'} would love, each with a link to the shop.`,
-          button: 'See the list',
-        };
-      }
+      case 'invite': return {
+        heading: `${name || 'Someone'} wants to know what to get you`,
+        line: `${SWIPE} Your picks go back to ${name || 'the person who sent this'}.`,
+        button: 'Start swiping',
+      };
+      case 'list': return {
+        heading: `See what ${name || 'your friend'} would love`,
+        line: 'Each piece has a link to the shop.',
+        button: 'See the list',
+      };
       case 'guess': return {
         heading: `Can you guess which clothes ${name || 'your friend'} likes?`,
         line: `Say whether ${name || 'your friend'} would like each piece, then see your score.`,
