@@ -98,6 +98,7 @@ section { margin: 40px 0 0; }
 .card > :last-child { margin-bottom: 0; }
 .steps { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 18px 0 0; }
 @media (min-width: 600px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 600px) { .steps.three { grid-template-columns: 1fr; } } /* three short boxes, one under another: no empty gap */
 .steps .card { margin: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-content: start; }
 .num {
   grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
