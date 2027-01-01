@@ -111,6 +111,7 @@ section { margin: 40px 0 0; }
 ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 ul.ticks li { position: relative; padding-left: 24px; }
 ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 9px; height: 9px; border-radius: 3px; background: var(--blue); }
+ul.ticks + p { margin-top: 14px; }
 
 /* Drawings of the app's screens, in the app's own words, with plain clothing shapes: no product photos, brand
    names or prices. The shapes are drawn once (the hidden .defs drawing) and used in each phone. */
